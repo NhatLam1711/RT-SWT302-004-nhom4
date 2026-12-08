@@ -1,146 +1,192 @@
-# RT-SWT302-004-nhom4
-# Phân công RBL-1, phần A và B (bước 1–6)
+# Screening Rules — SLR [SP27-W4-02]
 
-**Nhóm 004 – SWT302 (FA26-BL3W)**
-**Đề tài SP27-W4-02:** BVA và EP: mutation score theo yêu cầu trên RESTestBench
+## 0. Research Question (RQ)
 
-- **Phần A** = bước 1–2 (chuẩn bị). **Phần B** = bước 3–6 (tìm và lọc).
-- Bước 1 chỉ PL làm. Bước 2–6 mọi người làm giống nhau, mỗi người dùng **một cơ sở dữ liệu riêng**.
-- Mỗi người chỉ push vào **thư mục của mình** để tránh xung đột.
-- Các vai PL, DG, LR, MS, RW chỉ dùng từ nửa sau Tuần 7.
+> Trên các yêu cầu của RESTestBench, bộ test sinh bằng **Boundary Value Analysis (BVA)**
+> có **requirements-based mutation score** cao hơn bộ test sinh bằng **Equivalence
+> Partitioning (EP)** với cùng số test không?
 
-> Các mục đánh dấu **(đề xuất)** là giả định của nhóm, cần PL hoặc giảng viên xác nhận.
+Mọi quyết định include/exclude phải quy chiếu về RQ này.
 
 ---
 
-## 1. Ai làm gì
+## 1. Quy trình apply
 
-| TV | Nguồn tìm | Cách chạy và xuất dữ liệu | Việc riêng thêm | Người phụ trách |
-|---|---|---|---|---|
-| 1 | IEEE Xplore | Advanced Search → Command Search, dán nguyên string. Export → Search Results → CSV (tối đa 2.000 bản/lần, nhiều hơn thì xuất từng khoảng rồi ghép) | **PL (đề xuất):** bước 1 (`ie_criteria.md`, `review-protocol.md`), dựng khung repo, thêm Collaborators, tạo `authorship.md` | |
-| 2 | ACM Digital Library | Advanced Search, ghi rõ trường tìm và bộ lọc năm. Export Citations (BibTeX) mục đã chọn theo từng trang, đổi sang CSV bằng Zotero hoặc Rayyan | — | |
-| 3 | OpenAlex | Dán string vào ô Title & abstract. Export CSV (tối đa 100.000 bản). Bỏ tiền tố `https://doi.org/` ở cột `doi` | Kiểm thêm arXiv | |
-| 4 | Semantic Scholar | Bản web không chạy được chuỗi dài: tách thành cụm 2–4 từ, chạy nhiều lượt, ghi từng cụm. Dùng nút Cite từng bài hoặc API công khai | — | |
-| 5 | Google Scholar | Mỗi lượt chỉ một cụm cho mỗi khối, không dùng ngoặc, chạy 4–5 lượt rồi gộp. Cite → BibTeX từng bài hoặc My Library. Chỉ xem được tối đa 1.000 kết quả đầu | Nguồn bổ sung thủ công | |
+Mỗi paper đi qua 2 phase. Mỗi phase apply nhiều tiêu chí theo thứ tự.
+Khi paper **fail 1 tiêu chí** → ghi `Reason = <mã tiêu chí>`, **dừng**, không kiểm tiếp.
+Khi paper **pass hết các tiêu chí của phase** → ghi `Reason = INCLUDE_<phase>`.
+
+### Phase 1 — Title + Abstract Screening
+
+Chỉ dùng metadata (title, abstract, venue, year, DOI). **Không cần PDF.**
+
+Thứ tự apply:
+1. **EC-D** — Duplicate
+2. **IC-L** — Language
+3. **IC-T** — Publication type
+4. **IC-R** — Relevance với RQ
+
+Output: `INCLUDE_P1` hoặc một mã Exclude.
+
+### Phase 2 — Full-text Screening
+
+Chỉ apply cho bài `INCLUDE_P1`. Yêu cầu có PDF.
+
+Thứ tự apply:
+5. **EC-A** — Full-text không tải được
+6. **EC-S** — Dưới 4 trang
+7. **EC-N** — Không có thực nghiệm
+8. **IC-E** — Có số liệu kết quả
+
+Output: `INCLUDE_FINAL` (primary study) hoặc một mã Exclude.
 
 ---
 
-## 2. Bước 2 – Search string
+## 2. Inclusion Criteria (phải thỏa **HẾT** để include)
 
-Dùng cùng một string chung = (P) AND (I) AND (O), PL chốt một bản cho cả nhóm.
+### IC-L · Ngôn ngữ
 
-**Bản nháp của nhóm:**
-
-```
-("REST API" OR "web API" OR OpenAPI)
-AND ("boundary value analysis" OR "equivalence partitioning" OR "boundary testing")
-AND ("mutation score" OR "mutation testing")
-```
-
-Lưu ý: bỏ `RESTestBench` khỏi khối P (là tên một bài cụ thể), cân nhắc bỏ `"fault detection"` và `"black-box test generation"` vì làm tăng nhiễu.
-
-**Chỉnh theo số kết quả:**
-- Dưới khoảng 50: nới, thêm từ đồng nghĩa hoặc bỏ bớt khối O.
-- Từ vài chục đến vài trăm: giữ nguyên.
-- Trên vài nghìn: lọc theo Title/Abstract, áp bộ lọc năm, bỏ từ quá chung.
-
-**Kết quả chạy thử trên Google Scholar (TV5), chưa bỏ trùng, chưa lọc năm:**
-
-| Query | Số kết quả |
+| | |
 |---|---|
-| `"REST API" "boundary value analysis" "mutation testing"` | 18 |
-| `"REST API" "equivalence partitioning" "mutation testing"` | 17 |
-| `"web API" "boundary value analysis" "mutation score"` | 3 |
-| `OpenAPI "boundary testing" "mutation testing"` | 5 |
-| `"REST API" "equivalence partitioning" "mutation score"` | 7 |
+| Rule | Paper viết bằng tiếng Anh (title + abstract + body). |
+| Apply | Phase 1 |
+| Check | Nhìn title. Nếu nghi ngờ → đọc 1-2 câu đầu abstract. |
 
----
+**Pass**: Title/abstract English, kể cả tác giả không phải người bản xứ.
+**Fail**: Title/abstract bằng ngôn ngữ khác (Việt, Trung, Nhật, Đức, Pháp…).
+**Edge case**: Paper English có phần tóm tắt song ngữ → vẫn Pass.
 
-## 3. Bước 3 – Search và lưu record (ngày 1–3)
+### IC-T · Loại xuất bản
 
-1. Chạy string trên nguồn của mình, xuất dữ liệu về máy.
-2. Gộp các lượt vào **một file** `01_all_records.csv` với đúng cột chuẩn bên dưới.
-3. Thêm các paper dẫn chứng trên thẻ RQ (mục 6) như record thường.
-4. Đếm số ô trống ở cột `doi`, `abstract`, `year` và ghi vào `search-log.md`.
-
-**Cột chuẩn của `01_all_records.csv`:**
-
-| Cột | Bắt buộc | Ghi chú |
-|---|---|---|
-| `record_id` | Có | R001, R002… giữ nguyên qua file 01 → 02 → 03 |
-| `database` | Có | Nguồn của paper |
-| `source` | Có | `search` (sau này `snowball-back` / `snowball-fwd`) |
-| `title` | Có | |
-| `year` | Có | Dùng cho IC-Y |
-| `doi` | Có | Khóa bỏ trùng chính; thiếu thì bỏ trùng bằng tiêu đề + năm |
-| `abstract` | Có | Thiếu thì lấy từ trang gốc; không có thì đánh Unsure |
-| `authors`, `venue` | Nên có | |
-| `url` | Nên có | Có thể tạo từ DOI |
-| `query`, `retrieved_date` | Có | Khớp `search-log.md` |
-| `seed` | Chỉ snowballing | Để trống ở bước này |
-
----
-
-## 4. Bước 4 – Bỏ trùng và lọc vòng 1 (ngày 3)
-
-- Bỏ trùng theo DOI (≤ khoảng 100 record: Excel; trên 200: `pandas.drop_duplicates(subset=['doi'])`).
-- Tạo `02_after_screening_v1.csv` từ file 01, **thêm 2 cột** `v1_decision` (INCLUDE / EXCLUDE / Unsure) và `v1_reason` (mã IC/EC). Không sửa cột cũ, giữ nguyên `record_id`.
-- Thứ tự xét: IC-Y → IC-L → IC-T → EC-O → IC-P → IC-I.
-- EXCLUDE: ghi đúng **một** mã loại chính. Unsure: chưa đủ thông tin, không được tự đổi thành EXCLUDE.
-
-## 5. Bước 5 và 6 – Full-text, lọc vòng 2 (ngày 3–4)
-
-**Bước 5:** chỉ cần full-text cho record INCLUDE hoặc Unsure ở vòng 1. Lưu vào `papers/` với tên `Author_Year_Keyword.pdf`. Thứ tự thử:
-1. Extension Unpaywall.
-2. Bản mở khác (Google Scholar "All versions", Semantic Scholar, arXiv, CORE, Zotero).
-3. Xin tác giả qua ResearchGate hoặc email (gửi ngay ngày 3).
-
-**EC-A** chỉ được gán khi đã thử hết các cách và đến hết ngày 4 vẫn chưa có PDF. Ghi vào `search-log.md`: `DOI | các cách đã thử | ngày`.
-*(Sci-Hub không nằm trong kế hoạch này; hỏi giảng viên xem 3 cách trên có đủ để gán EC-A không.)*
-
-**Bước 6:** đọc full-text, tạo `03_final_included.csv`, thêm cột `v2_decision`, `v2_reason` (một mã IC/EC) và `near_rq` (các yếu tố P/I/C/O mà paper giống RQ, ví dụ `P I O`). Thứ tự xét: như vòng 1, rồi IC-E → EC-S → EC-N. Unsure ở vòng 2 phải nhờ PL giải quyết, không tự EXCLUDE.
-
----
-
-## 6. Paper trên thẻ RQ mỗi người nhập vào file 01 (đề xuất)
-
-| TV | Paper |
+| | |
 |---|---|
-| 1 | An Experience Report from Industry (ICST 2026); Combinatorial Test Generation Tool for REST API; Generating RESTful API Test Scripts with Playwright; SATORI |
-| 2 | Black-Box Mutation Testing of Web APIs; Beyond Input Maturity; Whose Specification Did You Test?; Test Case Generation for Requirements in Natural Language – An LLM Comparison Study |
-| 3 | Requirements-Based Test Generation: A Comprehensive Survey; RESTestBench; Combining TSL and LLM to Automate REST API Testing; APITestGenie |
-| 4 | Evaluating large language models for software testing; From Requirements to Executable Tests; Research on AI-Empowered Software Test Case Generation; WebMAC |
-| 5 | LLM2Alloy; Automated Test Case Generation from Unstructured Software Requirements Using Advanced NLP Techniques; LLM-Assisted Cause-Effect Graph Generation |
+| Rule | Đăng trên conference proceedings hoặc journal peer-reviewed. |
+| Apply | Phase 1 |
+| Check | Cột `Venue`. Nếu trống hoặc không rõ → search DOI trên dblp/CrossRef. |
 
----
+**Pass**:
+- Conference (ICSE, ICST, ISSTA, ASE, EuroSTAR, APSEC, SAC, QRS, FSE, SOSE…)
+- Journal (TSE, TOSEM, STVR, JSS, SQJ, IST, SoSyM…)
+- Book chapter/workshop có peer-review (vd Springer LNCS, ICSE Workshops có proceedings)
 
-## 7. Push lên đâu
+**Fail**:
+- arXiv preprint **chưa publish** ở conference/journal (nếu đã publish thì Pass, dùng bản publish)
+- Thesis (Bachelor, Master, PhD)
+- Technical report của một lab/công ty
+- Blog post, Medium, forum, slide deck
+- Keynote abstract không có full paper
 
-Mỗi người có thư mục riêng `<ten-khong-dau>/SLR/`:
+### IC-R · Relevance với RQ
 
-| File / thư mục | Bước |
+| | |
 |---|---|
-| `<ten-khong-dau>/SLR/search-log.md` | 2, 3 (query, nguồn, ngày, số kết quả; dòng EC-A ở bước 5) |
-| `<ten-khong-dau>/SLR/01_all_records.csv` | 3 |
-| `<ten-khong-dau>/SLR/02_after_screening_v1.csv` | 4 |
-| `<ten-khong-dau>/SLR/papers/*.pdf` | 5 |
-| `<ten-khong-dau>/SLR/03_final_included.csv` | 6 |
-| `team-synthesis/ie_criteria.md`, `review-protocol.md`, `authorship.md` | Chỉ PL (ngày 1) |
+| Rule | Title hoặc abstract phải nhắc đến **cả 2 mảng** dưới đây. |
+| Apply | Phase 1 |
+| Check | Đọc title + abstract. |
 
-**Việc của PL trước khi bắt đầu (ngày 1):**
-1. Settings → Collaborators: thêm 4 thành viên và email giảng viên.
-2. Dựng khung thư mục theo cây chuẩn, thư mục trống thêm `.gitkeep`.
-3. Commit đầu tiên, cả nhóm clone về.
+**Mảng 1 — Đối tượng (phải có ≥1)**:
+`REST API`, `RESTful`, `RESTful API`, `web API`, `OpenAPI`, `Swagger`, `REST service`, `REST-based service`
 
-**Quy tắc commit:**
-- Dạng `[RBL-1A] <việc> - <tên-không-dấu>`, ví dụ `[RBL-1A] add 01_all_records - ho-nhat-lam`.
-- Commit thường xuyên; không dùng message vô nghĩa (`update`, `final`, `done`).
-- Trước khi push chạy `git pull --rebase`. Push thẳng vào `main` *(đề xuất)*.
-- Không đẩy API key, file `.env`, file lớn hơn 100 MB, file tạm (`__pycache__`, `.DS_Store`).
+**Mảng 2 — Kỹ thuật (phải có ≥1)**:
+`boundary value analysis`, `boundary testing`, `equivalence partitioning`, `equivalence class`,
+`mutation testing`, `mutation score`, `mutation analysis`, `fault detection`, `fault-based testing`,
+`black-box test generation`, `test case generation` (chỉ khi cho REST)
+
+**Pass example**:
+- "Automated test generation for RESTful services using boundary value analysis"
+- "Mutation testing framework for REST APIs"
+- "Black-box fault detection in OpenAPI-specified services"
+
+**Fail example**:
+- "BPEL composition verification via model checking" — không REST, không BVA/EP/mutation
+- "Web service composition with QoS" — composition ≠ API testing
+- "Mutation testing for Java programs" — có mutation nhưng không REST
+- "SOAP/WSDL service discovery" — SOAP ≠ REST
+- "Grid monitoring web service" — web service chung chung, không testing
+
+**Edge case**: Paper nói chung về "web service testing" → đọc kỹ abstract. Nếu
+context là RESTful/HTTP/JSON → Pass. Nếu là SOAP/BPEL/orchestration → Fail.
+
+### IC-E · Có dữ liệu thực nghiệm
+
+| | |
+|---|---|
+| Rule | Paper phải có ≥1 con số kết quả trong Table hoặc Figure. |
+| Apply | Phase 2 |
+| Check | Mở PDF, scan các Table/Figure và section Evaluation/Results. |
+
+**Pass**: bảng/biểu đồ chứa mutation score, coverage %, fault detection rate, số test case sinh ra, thời gian chạy…
+**Fail**: chỉ có pseudocode/algorithm, chỉ mô tả architecture, không có section Evaluation.
 
 ---
 
+## 3. Exclusion Criteria (fail **bất kỳ** là loại)
 
-- Search string, IC-Y, IC-P, EC-O ở trên chỉ là gợi ý; PL chốt ở bước 1 và cả nhóm dùng đúng một bản.
-- Kiểm chéo (bước 10): một thành viên khác kiểm tra độc lập khoảng 20% quyết định vòng 1 của bạn, nên giữ nguyên `record_id`.
-- Mã commit `[RBL-1A]` dùng cho mọi việc cá nhân vì trang chưa định nghĩa `1B`.
+### EC-D · Duplicate
+
+| | |
+|---|---|
+| Rule | Trùng với paper đã có trong tập (cùng nguồn hoặc khác nguồn). |
+| Apply | Phase 1 |
+| Check | Match DOI (ưu tiên), fallback match Title fuzzy. |
+
+**Rule chọn bản giữ**:
+- Extended journal version vs conference version → giữ **journal**, exclude conference
+- Peer-reviewed version vs arXiv preprint → giữ **peer-reviewed**, exclude arXiv
+- Hai bản identical từ 2 nguồn khác → giữ bản ở nguồn ưu tiên của nhóm (quy ước: IEEE > ACM > Springer > Semantic Scholar > arXiv)
+
+### EC-A · Full-text không tải được
+
+| | |
+|---|---|
+| Rule | Không tải được PDF sau khi đã thử đủ các cách dưới. |
+| Apply | Phase 2 |
+| Check | Thử lần lượt, ghi từng cách đã thử vào `search-log.md`. |
+
+**Các cách phải thử trước khi gán EC-A**:
+1. Link trong cột `PDF Link` của Excel (Open Access)
+2. Google Scholar search title → check link "[PDF]"
+3. Trang web tác giả / trang khoa trong university
+4. ResearchGate / Academia.edu
+5. Thư viện trường (subscription IEEE Xplore, ACM DL, Springer, ScienceDirect…)
+6. Email tác giả (tùy chọn)
+
+Chỉ gán `EC-A` khi **đã thử hết** và vẫn không có full-text.
+
+### EC-S · Paper quá ngắn
+
+| | |
+|---|---|
+| Rule | Dưới 4 trang (abstract-only, poster, extended abstract, short paper). |
+| Apply | Phase 2 |
+| Check | Đếm số trang PDF (không tính reference, appendix). |
+
+### EC-N · Không có thực nghiệm
+
+| | |
+|---|---|
+| Rule | Vision paper, tutorial, keynote, roadmap, position paper, survey/SLR. |
+| Apply | Phase 2 |
+| Check | Xem có section "Evaluation"/"Experiment"/"Case Study" không. |
+
+**Note**: Survey/SLR của người khác về cùng topic → gán `EC-N` nhưng **lưu lại** để:
+- Cite trong Related Work
+- Snowball references (các primary study survey đó đã review)
+
+---
+
+## 4. Bảng mã dùng trong cột `Reason`
+
+| Value | Nghĩa |
+|---|---|
+| *(trống)* | Chưa screen |
+| `INCLUDE_P1` | Pass Phase 1, chờ Phase 2 |
+| `INCLUDE_FINAL` | Primary study |
+| `IC-L` | Loại vì không English |
+| `IC-T` | Loại vì không conference/journal |
+| `IC-R` | Loại vì không liên quan RQ |
+| `IC-E` | Loại vì không có số liệu |
+| `EC-D` | Loại vì trùng |
+| `EC-A` | Loại vì không tải được full-text |
+| `EC-S` | Loại vì dưới 4 trang |
+| `EC-N` | Loại vì không có thực nghiệm |
