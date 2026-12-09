@@ -104,6 +104,7 @@ Chỉ apply cho bài INCLUDE V1. **Thứ tự xét**:
 - `REST API`, `RESTful`, `RESTful API`, `REST service`, `RESTful service`
 - `REST-based API/service/web`
 - `OpenAPI`, `Swagger`
+- **Benchmark/tool cụ thể dành cho REST API testing**: `RESTestBench` (benchmark trong RQ), `RESTest` (framework liên quan), `RestTestGen`, `EvoMaster`, `Schemathesis` (các tool test REST API phổ biến)
 
 **Fail** → `IC-P`:
 - `web API` chung (không rõ REST)
