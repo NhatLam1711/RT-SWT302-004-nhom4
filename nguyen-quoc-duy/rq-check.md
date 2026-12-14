@@ -1,4 +1,4 @@
-# Kiểm chứng RQ — phần của Trần Gia Bò (SE203196)
+# Kiểm chứng RQ — phần của Nguyễn Quốc Duy (SE203196)
 
 **Nguồn phụ trách:** IEEE Xplore (14 paper INCLUDE: 12 từ search, 2 từ snowball; lưu ý 4 bài IEEE closed-access chưa tải được full-text nên ghi nhận theo abstract + bảng Vòng 3)
 **Lớp bổ sung:** việc 2 (tìm 2–3 paper mạnh nhất trong 12 tháng gần đây)
