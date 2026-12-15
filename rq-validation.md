@@ -5,7 +5,7 @@
 > - `rq-check.md` của Duy (IEEE Xplore)
 > - `rq-check.xlsx` của Thành (ACM DL, 36 bài)
 > - `rq-check.xlsx` của Tùng (bản sửa 15/12: 8 bài INCLUDE + 3 bài tìm thêm; đã loại 6 bài lạc đề)
-> - `rq-check-Minh.xlsx` của Minh (OpenAlex, 18 bài + 2 bài bổ sung; bản sửa 15/12)
+> - `rq-check-Minh_updated.xlsx` của Minh (OpenAlex, 18 bài + 2 bài bổ sung; bản sửa lần 2, 15/12, có Search log)
 >
 > Các ô `[KIỂM]` cần thành viên bổ sung (xem cuối file).
 
@@ -66,7 +66,7 @@ Các bài đạt 3/4 sau khi chuẩn hoá:
 
 | Paper | P | I | C | O | Nguồn | Ghi chú |
 |---|---|---|---|---|---|---|
-| Phothisa & Suwannasart 2026 (SEAI) | ~ | **✓** | ✗ | ~ | Duy, Minh | Giống nhất (1 ✓). Minh đã có full-text. Minh chấm O ✗ ("pass rate, defect detection"); theo quy tắc chung, phát hiện lỗi chèn sẵn được tính ~ `[KIỂM: Minh xác nhận lỗi được chèn sẵn]` |
+| Phothisa & Suwannasart 2026 (SEAI) | ~ | **✓** | ✗ | ~ | Duy, Minh | Giống nhất (1 ✓). Minh đã đọc full-text và xác nhận O ~: Defect Detection Rate trên 60 lỗi chèn có chủ đích. Minh chấm 3/4 |
 | Rodríguez et al. 2025 (arXiv) | ✗ | **✓** | ~ | ~ | Lâm | Unit test Java, không phải REST |
 | Tutumlu 2025 (luận văn) | ~ | ~ | ✗ | ~ | Lâm | Đã đọc full-text |
 | Garn et al. 2022 (STVR) | ~ | ~ | ~ | ✗ | Lâm | Đã đọc full-text |
@@ -81,14 +81,14 @@ Các bài đạt 3/4 sau khi chuẩn hoá:
 
 **Paper gần nhất:** Phothisa & Suwannasart 2026, SEAI 2026, DOI 10.1109/SEAI70065.2026.11751199. Giống RQ ở 3/4 yếu tố.
 - Đây là bài 3/4 duy nhất có ✓ ở I trên REST API, và là bài mới nhất.
-- Minh đã có full-text; hạn chế bài tự nêu ở §V.E.2 (tr. 7): chỉ đánh giá trên ba REST API giao dịch. `[KIỂM: Minh chép đủ câu trích, hiện chỉ có cụm "Only three transactional RESTful"]`
+- Minh đã đọc full-text. Hạn chế bài tự nêu ở §V.E.2 External Validity (tr. 7): chỉ đánh giá ba API giao dịch và hai LLM, khó tổng quát sang workflow nhiều bước, RBAC và phụ thuộc liên dịch vụ. `[KIỂM: Minh chép câu tiếng Anh nguyên văn; bản hiện tại chỉ diễn giải tiếng Việt]`
 
 | Yếu tố | Paper gần nhất | RQ nhóm | Khác ở đâu, căn cứ |
 |---|---|---|---|
-| P | 3 REST API giao dịch có OpenAPI (Booking, Library, Order) | Tối đa 40 yêu cầu RESTestBench có ràng buộc số/độ dài | Đổi theo O: cần yêu cầu và mutant theo yêu cầu có sẵn, mà chỉ RESTestBench cung cấp (Kogler 2026, mục 3.3). Bài tự nêu chỉ dùng "three transactional RESTful" API (§V.E.2, tr. 7) |
+| P | 3 REST API giao dịch có OpenAPI (Booking, Library, Order) | Tối đa 40 yêu cầu RESTestBench có ràng buộc số/độ dài | Đổi theo O: cần yêu cầu và mutant theo yêu cầu có sẵn, mà chỉ RESTestBench cung cấp (Kogler 2026, mục 3.3). Bài tự nêu chỉ đánh giá ba API giao dịch và hai LLM (§V.E.2, tr. 7) |
 | I | Sinh test từ min/max/minLength/maxLength/enum/required của OpenAPI + luật YAML (dưới/tại/sát/giữa/trên biên) | BVA bằng script từ ràng buộc OpenAPI | = |
 | C | Baseline chỉ dùng OpenAPI (không có luật), không có EP | EP bằng script, cùng số test | **Gap A (GAP-C)**, xem mục 5 |
-| O | Tỉ lệ phát hiện trên 60 lỗi chèn sẵn | Requirements-based mutation score | ≈ cùng là phát hiện lỗi cấy; loại mutant đổi theo P |
+| O | Defect Detection Rate trên 60 lỗi chèn có chủ đích | Requirements-based mutation score | ≈ cùng là phát hiện lỗi cấy; loại mutant đổi theo P |
 
 **Đọc bảng:** 1 yếu tố có gap (C), cộng 1 yếu tố đổi theo có lý do (P). Kết luận: **mở rộng, giữ RQ.**
 
@@ -146,8 +146,8 @@ Loại: **GAP-C**.
 |---|---|---|---|---|---|---|
 | H1 | Chỉ đánh giá trên ít hệ thống/API, 1 tổ chức hoặc 1 domain; khó tổng quát | Corradini/Ceccato (ICST'26, DeepREST, RTG framework, SCAM'21); Alonso/Segura (luận án, SATORI, BB vs WB, RESTest, DeepTest'21); Tutumlu; Karlsson (2020, 2024); Garn; Sartaj (2023, 2024); Kogler; Reinikainen; Larsen; Hamidi; ASTRA; RBCTest; APITestGenie; Defects4REST; Kim/Orso (LlamaRestTest, NLP2REST, No time to rest); APICarver; SETBVE; MASTOR; CRUDinfer; Phothisa; TAPE 2024; EmRest; Arcuri/Zhang (Open Problems); Barradas ("six open-source projects with relatively simple REST APIs", §6, tr. 9) | — | 24 nhóm trên 73 | Mạnh | GAP-D |
 | H2 | Ground truth, oracle hoặc mutant do người định nghĩa/kiểm tay nên chủ quan | Corradini/Ceccato (gom lỗi tay ICST'26, Mass Assignment); Garn (oracle tự xây); Kogler (mutant do người định nghĩa); RAFT; Alonso/Segura (AGORA+); APITestGenie; Defects4REST; RESTOR; CRUDinfer; Kim/Orso (NLP2REST); MASTOR (không loại equivalent mutant); FDRRestTest (đếm phát hiện của oracle, chưa phải lỗi xác nhận) | — | 12 nhóm | Mạnh | GAP-M |
-| H3 | Sinh input khó với giá trị cụ thể: ID, định dạng, phụ thuộc giữa operation, xác thực, dữ liệu nền | Dias; Farizqi; Alonso/Segura (phụ thuộc tham số, TCM cần populate DB); Ed-douibi (phụ thuộc operation, OAuth2); Karlsson (stateful chỉ theo `id`); Corradini/Ceccato (RTG bỏ qua API xác thực); Schemathesis 4 (link suy luận có thể sai) | — | 7 nhóm | Mạnh | GAP-T |
-| H4 | Phụ thuộc chất lượng/độ đầy đủ của OpenAPI | Ed-douibi; EmRest; Alonso/Segura (ARTE, AGORA+, SATORI); GPT Test Scripts (SOICT'23); Nguyen et al. 2026 (APIPilot) | — | 5 nhóm | Mạnh | GAP-D |
+| H3 | Sinh input khó với giá trị cụ thể: ID, định dạng, phụ thuộc giữa operation, xác thực, dữ liệu nền | Dias; Farizqi; Alonso/Segura (phụ thuộc tham số, TCM cần populate DB); Ed-douibi (phụ thuộc operation, OAuth2); Karlsson (stateful chỉ theo `id`); Corradini/Ceccato (RTG bỏ qua API xác thực); Schemathesis 4 (link suy luận có thể sai); Arcuri/Zhang (EvoMaster: xử lý dịch vụ ngoài vẫn là thách thức, §7) | — | 8 nhóm | Mạnh | GAP-T |
+| H4 | Phụ thuộc chất lượng/độ đầy đủ của OpenAPI | Ed-douibi; EmRest; Alonso/Segura (ARTE, AGORA+, SATORI); GPT Test Scripts (SOICT'23); Nguyen et al. 2026 (APIPilot); Cloud-Based GenAI 2026 (dừng nếu OpenAPI thiếu hoặc sai, §III.B) | — | 6 nhóm | Mạnh | GAP-D |
 | H5 | Kết quả phụ thuộc LLM/prompt, có thể rò dữ liệu | Tutumlu; Kogler; Shi; Req2Test; RBCTest; Kim/Orso (AutoRestTest); APIPilot; MutGen; Hamidi; Barradas (chọn LLM ảnh hưởng tổng quát, §6, tr. 9) | — | 10 nhóm | Mạnh | GAP-T (RQ không dùng LLM nên không liên quan) |
 | H6 | Phụ thuộc cấu hình công cụ; budget không đều giữa tool | Corradini/Ceccato (ICST'26, DeepREST); RAFT; EmRest; Morest; ASTRA | — | 5 nhóm | Mạnh | (không liên quan RQ) |
 | H7 | Ít lần chạy, thiếu thống kê | Corradini/Ceccato (RTG chạy 1 lần); Alonso/Segura (RESTest cần 10–30 lần); Kogler (3 lần); Farizqi | ~~Gạch~~: Morest, EmRest (30 lần), AutoRestTest, Req2Test đã chạy lặp và có kiểm định | — | Đã gạch | — |
@@ -189,5 +189,5 @@ Loại: **GAP-C**.
 | Duy (IEEE) | (1) Tải full-text **Xue et al. 2026** (EITCE, RESTestBench + mutation score): kiểm có so với BVA/EP không. Đây là kiểm phản chứng quan trọng nhất. (2) Tải full-text **Phothisa & Suwannasart 2026**: trích hạn chế nguyên văn cho bảng căn hàng. (3) Hai bài Ahmed 2023, Laranjeiro 2021 còn "không nêu" vì chưa đọc full-text |
 | Thành (ACM, 36 bài) | File tốt, có trích nguyên văn đủ. File ghi "PHẦN CỦA PL (Thành)": thống nhất Lâm là PL; phần gộp tạm của Thành được thay bằng file này |
 | Tùng | Bản sửa đã loại 6 bài lạc đề và có trích hạn chế thật cho Barradas, Nooyens. Còn thiếu: (1) Câu trích của Sahin 2026, Corradini 2026, RESTest 2020/2021, bBOXRT, STVR 2022, Golmohammadi 2025, RestTestGen 2022 đang lấy từ **Abstract/Motivation**. Đó là mô tả vấn đề của lĩnh vực, không phải hạn chế bài tự nêu, nên chưa đếm. Cần đọc mục Threats/Discussion trong full-text (hoặc ghi "không nêu"). (2) Falah 2025 là survey, không có thực nghiệm: kiểm EC trước khi giữ. (3) **Cập nhật PRISMA cá nhân** (Final 15 → 8) và báo PL để sửa `prisma-team.md` |
-| Minh (OpenAlex) | Bản sửa đã đúng mẫu: 20 bài, chấm P/I/C/O, có trích nguyên văn và mục/trang. Còn thiếu: (1) **Việc 2 chưa chạy tìm kiếm**: 2 bài bổ sung (AutoRestTest SBFT 2026, Schemathesis 4) lấy từ file zip, các query còn ghi "dự kiến (chưa chạy)". Cần chạy query, ghi ngày và số kết quả vào `search-log.md`. (2) Chép đủ câu trích cho các cụm ngắn (Phothisa "Only three transactional RESTful"; CRUDinfer, DeepREST "findings, are due to…"). (3) 3 bài còn "không nêu / chưa xác minh" (Arcuri 2020, RestTestGen framework 2022, Cloud-Based GenAI 2026): kiểm lại Discussion/Conclusion. (4) Xác nhận Phothisa đo trên lỗi chèn sẵn |
+| Minh (OpenAlex) | Bản sửa lần 2 đã có Search log thật (ngày, query, quyết định), xác nhận Phothisa đo trên 60 lỗi chèn, và bổ sung hạn chế cho Arcuri 2020, CRUDinfer, RestTestGen 2022, Cloud-Based GenAI, DeepREST. **Còn 1 việc:** 6 dòng vừa sửa đổi sang **diễn giải tiếng Việt**. Trang RBL-2 yêu cầu câu trích **nguyên văn tiếng Anh** kèm mục/trang. Cần chép lại câu gốc, nhất là Phothisa (§V.E.2, tr. 7) vì câu này nằm trong bảng căn hàng. Ghi chú: dòng RestTestGen 2022 ("nominal testing không phát hiện 5XX ở timezone service") là kết quả quan sát, không phải hạn chế bài tự nêu, nên không đếm |
 | PL | Điền số giờ/người và phân công 4 việc ⚠️ ở mục 4; đối chiếu N = 73 với `evidence-table-merged.md` |
