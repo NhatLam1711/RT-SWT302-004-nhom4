@@ -4,7 +4,7 @@
 > - `rq-check.md` của Lâm (Google Scholar)
 > - `rq-check.md` của Duy (IEEE Xplore)
 > - `rq-check.xlsx` của Thành (ACM DL, 36 bài)
-> - `rq-check.xlsx` của Tùng (16 bài; search + snowball từ Corradini 2026)
+> - `rq-check.xlsx` của Tùng (bản sửa 15/12: 8 bài INCLUDE + 3 bài tìm thêm; đã loại 6 bài lạc đề)
 > - `rq-check-Minh.xlsx` của Minh (OpenAlex, 18 bài + 2 bài bổ sung; bản sửa 15/12)
 >
 > Các ô `[KIỂM]` cần thành viên bổ sung (xem cuối file).
@@ -34,11 +34,12 @@
 
 ## 2. Bằng chứng làm nền (tóm tắt rq-evidence-map.md)
 
-**N = 78 paper** sau bỏ trùng giữa 5 file. `[KIỂM: khớp với evidence-table-merged.md]`
+**N = 73 paper** sau bỏ trùng giữa 5 file. `[KIỂM: khớp với evidence-table-merged.md]`
 
 **Quy tắc bỏ trùng:**
 - Cùng DOI hoặc cùng bài chỉ giữ 1 dòng: Corradini 2026 (3 file), Kogler 2026, SATORI, DeepREST, Sartaj 2023, RESTest 2020, bBOXRT, RestTestGen framework 2022, MASTOR, Arcuri 2020, Open Problems 2023, CRUDinfer, Black-Box vs White-Box 2021, LlamaRestTest, EmRest, Phothisa 2026.
 - FuzzTheREST: luận văn 2023 (Lâm) và bài 2025 (Minh) là cùng nghiên cứu, chỉ tính 1.
+- 6 bài Tùng đã loại ở V2 (Hisyam, Kirana, Tang, Nasukha: EC-O; Saito, Belhadi: IC-P) không tính.
 - RestTestGen ICST 2020 và bản mở rộng STVR 2022 chỉ giữ bản tạp chí.
 
 **Quy tắc chấm chung (chuẩn hoá cho mọi file, theo thẻ RQ):**
@@ -52,7 +53,7 @@
 
 | Yếu tố | Paper làm nền (✓) | Giống một phần (~) | Còn thiếu |
 |---|---|---|---|
-| P · RESTestBench | Kogler et al. 2026 (EASE); Xue et al. 2026 (EITCE) | Phần lớn 78 paper dùng REST API khác | Chỉ 2 paper chạy trên RESTestBench, cả hai đều cho test do LLM sinh |
+| P · RESTestBench | Kogler et al. 2026 (EASE); Xue et al. 2026 (EITCE) | Phần lớn 73 paper dùng REST API khác | Chỉ 2 paper chạy trên RESTestBench, cả hai đều cho test do LLM sinh |
 | I · BVA | Phothisa & Suwannasart 2026 (BVA từ ràng buộc OpenAPI trên 3 REST API); Rodríguez et al. 2025 (unit test Java) | Garn 2022, Tutumlu 2025, Santos 2022, EmRest 2025, RESTest 2020, Req2Test 2026, MASTOR 2026, SETBVE 2026, Nooyens 2025, Cloud-Based GenAI 2026, AutoRestTest SBFT 2026, Schemathesis 4 | Chưa bài nào sinh suite BVA trên RESTestBench |
 | C · EP | **0 paper** | Garn 2022, Req2Test 2026, HttpMutator 2026, Barradas 2025 (TSL/category-partition), ASTRA, RAFT | **Nền móng yếu: không paper nào dùng EP làm đối chứng cho BVA** |
 | O · req-based MS | Kogler 2026; Xue 2026 | Tutumlu 2025, MASTOR, Req2Test, HttpMutator, Barradas 2025, Phothisa 2026 (60 lỗi cấy), AGORA+/SATORI | Chưa bài nào đo cho test BVA/EP |
@@ -72,7 +73,7 @@ Các bài đạt 3/4 sau khi chuẩn hoá:
 | Req2Test 2026 (SAC) | ✗ | ~ | ~ | ~ | Thành | BVA gộp với EP trong một prompt |
 | HttpMutator 2026 (TOSEM) | ~ | ✗ | ~ | ~ | Thành | |
 | MASTOR 2026 (arXiv) | ~ | ~ | ✗ | ~ | Thành, Minh | |
-| Barradas et al. 2025 (SBES / arXiv 2509.05540) | ~ | ✗ | ~ | ~ | Thành, Tùng | Tùng chấm 4/4; sau chuẩn hoá còn 3/4. Lý do: TSL là category-partition (gần EP chứ không phải BVA), đối chứng là các LLM, mutation score không theo yêu cầu |
+| Barradas et al. 2025 (SBES '25 / arXiv 2509.05540) | ~ | ~ | ✗ | ~ | Thành, Tùng | Tùng (bản sửa) chấm 3/4: TSL + LLM; "boundary testing, equivalence classes" chỉ nằm trong prompt; so 8 LLM với nhau; mutation score bằng Stryker.NET, không theo yêu cầu |
 
 **Nhãn tính mới của nhóm: extension (mở rộng)**, khớp nhãn trên thẻ.
 - Lý do: mức giống cao nhất là 3/4.
@@ -139,28 +140,28 @@ Các bài đạt 3/4 sau khi chuẩn hoá:
 
 Loại: **GAP-C**.
 
-**Bảng hạn chế gộp** (N = 78). Paper cùng nhóm tác giả đếm là 1. Chỉ đếm hạn chế có câu trích nguyên văn.
+**Bảng hạn chế gộp** (N = 73). Paper cùng nhóm tác giả đếm là 1. Chỉ đếm hạn chế có câu trích nguyên văn.
 
 | # | Hạn chế | Paper nêu (nhóm tác giả) | Paper đã giải quyết | Còn lại | Mạnh/yếu | Loại |
 |---|---|---|---|---|---|---|
-| H1 | Chỉ đánh giá trên ít hệ thống/API, 1 tổ chức hoặc 1 domain; khó tổng quát | Corradini/Ceccato (ICST'26, DeepREST, RTG framework, SCAM'21); Alonso/Segura (luận án, SATORI, BB vs WB, RESTest, DeepTest'21); Tutumlu; Karlsson (2020, 2024); Garn; Sartaj (2023, 2024); Kogler; Reinikainen; Larsen; Hamidi; ASTRA; RBCTest; APITestGenie; Defects4REST; Kim/Orso (LlamaRestTest, NLP2REST, No time to rest); APICarver; SETBVE; MASTOR; CRUDinfer; Phothisa; TAPE 2024; EmRest; Arcuri/Zhang (Open Problems) | — | 23 nhóm trên 78 | Mạnh | GAP-D |
+| H1 | Chỉ đánh giá trên ít hệ thống/API, 1 tổ chức hoặc 1 domain; khó tổng quát | Corradini/Ceccato (ICST'26, DeepREST, RTG framework, SCAM'21); Alonso/Segura (luận án, SATORI, BB vs WB, RESTest, DeepTest'21); Tutumlu; Karlsson (2020, 2024); Garn; Sartaj (2023, 2024); Kogler; Reinikainen; Larsen; Hamidi; ASTRA; RBCTest; APITestGenie; Defects4REST; Kim/Orso (LlamaRestTest, NLP2REST, No time to rest); APICarver; SETBVE; MASTOR; CRUDinfer; Phothisa; TAPE 2024; EmRest; Arcuri/Zhang (Open Problems); Barradas ("six open-source projects with relatively simple REST APIs", §6, tr. 9) | — | 24 nhóm trên 73 | Mạnh | GAP-D |
 | H2 | Ground truth, oracle hoặc mutant do người định nghĩa/kiểm tay nên chủ quan | Corradini/Ceccato (gom lỗi tay ICST'26, Mass Assignment); Garn (oracle tự xây); Kogler (mutant do người định nghĩa); RAFT; Alonso/Segura (AGORA+); APITestGenie; Defects4REST; RESTOR; CRUDinfer; Kim/Orso (NLP2REST); MASTOR (không loại equivalent mutant); FDRRestTest (đếm phát hiện của oracle, chưa phải lỗi xác nhận) | — | 12 nhóm | Mạnh | GAP-M |
 | H3 | Sinh input khó với giá trị cụ thể: ID, định dạng, phụ thuộc giữa operation, xác thực, dữ liệu nền | Dias; Farizqi; Alonso/Segura (phụ thuộc tham số, TCM cần populate DB); Ed-douibi (phụ thuộc operation, OAuth2); Karlsson (stateful chỉ theo `id`); Corradini/Ceccato (RTG bỏ qua API xác thực); Schemathesis 4 (link suy luận có thể sai) | — | 7 nhóm | Mạnh | GAP-T |
 | H4 | Phụ thuộc chất lượng/độ đầy đủ của OpenAPI | Ed-douibi; EmRest; Alonso/Segura (ARTE, AGORA+, SATORI); GPT Test Scripts (SOICT'23); Nguyen et al. 2026 (APIPilot) | — | 5 nhóm | Mạnh | GAP-D |
-| H5 | Kết quả phụ thuộc LLM/prompt, có thể rò dữ liệu | Tutumlu; Kogler; Shi; Req2Test; RBCTest; Kim/Orso (AutoRestTest); APIPilot; MutGen; Hamidi | — | 9 nhóm | Mạnh | GAP-T (RQ không dùng LLM nên không liên quan) |
+| H5 | Kết quả phụ thuộc LLM/prompt, có thể rò dữ liệu | Tutumlu; Kogler; Shi; Req2Test; RBCTest; Kim/Orso (AutoRestTest); APIPilot; MutGen; Hamidi; Barradas (chọn LLM ảnh hưởng tổng quát, §6, tr. 9) | — | 10 nhóm | Mạnh | GAP-T (RQ không dùng LLM nên không liên quan) |
 | H6 | Phụ thuộc cấu hình công cụ; budget không đều giữa tool | Corradini/Ceccato (ICST'26, DeepREST); RAFT; EmRest; Morest; ASTRA | — | 5 nhóm | Mạnh | (không liên quan RQ) |
 | H7 | Ít lần chạy, thiếu thống kê | Corradini/Ceccato (RTG chạy 1 lần); Alonso/Segura (RESTest cần 10–30 lần); Kogler (3 lần); Farizqi | ~~Gạch~~: Morest, EmRest (30 lần), AutoRestTest, Req2Test đã chạy lặp và có kiểm định | — | Đã gạch | — |
-| H8 | Chưa đo mutation score / khả năng phát hiện lỗi của test REST | Kim/Orso (ARAT-RL: "Additional metrics, such as mutation scores, could provide a better understanding of tool effectiveness."; No time to rest: "we will extend our evaluation by using mutation") | ~~Gạch~~ cho test do LLM/tool sinh: Kogler 2026, HttpMutator 2026, MASTOR đã đo mutation score trên REST | — | Đã gạch (không gạch cho BVA/EP) | GAP-M |
+| H8 | Chưa đo mutation score / khả năng phát hiện lỗi của test REST | Kim/Orso (ARAT-RL: "Additional metrics, such as mutation scores, could provide a better understanding of tool effectiveness."; No time to rest: "we will extend our evaluation by using mutation"); Nooyens/Demeyer ("High API coverage does not guarantee that the most critical or complex parts of the API have been tested", §6.1, tr. 13) | ~~Gạch~~ cho test do LLM/tool sinh: Kogler 2026, HttpMutator 2026, MASTOR đã đo mutation score trên REST | — | Đã gạch (không gạch cho BVA/EP) | GAP-M |
 | H9 | Cần tìm hiểu ảnh hưởng của **kỹ thuật sinh input** lên hiệu quả test | Corradini/Ceccato (DeepREST, §6 Future work, tr. 11: "we seek to explore the influence of input generation techniques on the overall effectiveness of the generated test cases.") | — | 1 nhóm | **Yếu** | GAP-C/T |
 
 **Gap RQ ban đầu rơi vào:** **khớp gap yếu H9** (1 nhóm tác giả, DeepREST 2024).
-- Có thêm bằng chứng vắng mặt: **0/78 paper** có ✓ ở C (không ai dùng EP làm đối chứng cho BVA).
+- Có thêm bằng chứng vắng mặt: **0/73 paper** có ✓ ở C (không ai dùng EP làm đối chứng cho BVA).
 - Hai paper chạy trên RESTestBench (Kogler 2026, Xue 2026) chỉ đánh giá test do LLM sinh.
 - **Làm gì:** giữ RQ; ghi rõ là gap yếu, không viết quá mạnh trong proposal.
 
 **Phát biểu gap:**
 
-> **Gap A (GAP-C):** "Trong 78 paper đã xem xét, không paper nào (0 trên 78) dùng test suite EP làm đối chứng cho test suite BVA trên REST API; 1 paper (DeepREST, Corradini et al. 2024) cùng nêu cần tìm hiểu ảnh hưởng của kỹ thuật sinh input lên hiệu quả test; 2 paper dùng RESTestBench (Kogler et al. 2026, Xue et al. 2026) chỉ đo mutation score cho test do LLM sinh, và paper gần nhất (Phothisa & Suwannasart 2026) chỉ so BVA với baseline dựa trên OpenAPI (trong phạm vi tài liệu đã tìm)."
+> **Gap A (GAP-C):** "Trong 73 paper đã xem xét, không paper nào (0 trên 73) dùng test suite EP làm đối chứng cho test suite BVA trên REST API; 1 paper (DeepREST, Corradini et al. 2024) cùng nêu cần tìm hiểu ảnh hưởng của kỹ thuật sinh input lên hiệu quả test; 2 paper dùng RESTestBench (Kogler et al. 2026, Xue et al. 2026) chỉ đo mutation score cho test do LLM sinh, và paper gần nhất (Phothisa & Suwannasart 2026) chỉ so BVA với baseline dựa trên OpenAPI (trong phạm vi tài liệu đã tìm)."
 
 **RQ lấp gap A:** đúng RQ trên thẻ (mục 1). Khác RQ ban đầu: không khác.
 
@@ -187,6 +188,6 @@ Loại: **GAP-C**.
 |---|---|
 | Duy (IEEE) | (1) Tải full-text **Xue et al. 2026** (EITCE, RESTestBench + mutation score): kiểm có so với BVA/EP không. Đây là kiểm phản chứng quan trọng nhất. (2) Tải full-text **Phothisa & Suwannasart 2026**: trích hạn chế nguyên văn cho bảng căn hàng. (3) Hai bài Ahmed 2023, Laranjeiro 2021 còn "không nêu" vì chưa đọc full-text |
 | Thành (ACM, 36 bài) | File tốt, có trích nguyên văn đủ. File ghi "PHẦN CỦA PL (Thành)": thống nhất Lâm là PL; phần gộp tạm của Thành được thay bằng file này |
-| Tùng (16 bài) | (1) Hầu hết ô Hạn chế còn "⚠️ cần đọc PDF", nên chưa đếm được vào bảng gap. Cần trích nguyên văn ít nhất cho Barradas 2025, Nooyens 2025, Sahin 2026, Golmohammadi 2025. (2) Kiểm lại IC/EC cho các bài lạc đề đang INCLUDE: thời khoá biểu (Hisyam 2024), chấm công iOS (Kirana 2026), UAV (Tang 2026), quản lý chuyển hàng (Nasukha 2026), hai bài GraphQL (Saito 2025, Belhadi 2023). Các bài này có thể trượt IC-P/IC-I/EC-O và làm sai số PRISMA nhóm |
+| Tùng | Bản sửa đã loại 6 bài lạc đề và có trích hạn chế thật cho Barradas, Nooyens. Còn thiếu: (1) Câu trích của Sahin 2026, Corradini 2026, RESTest 2020/2021, bBOXRT, STVR 2022, Golmohammadi 2025, RestTestGen 2022 đang lấy từ **Abstract/Motivation**. Đó là mô tả vấn đề của lĩnh vực, không phải hạn chế bài tự nêu, nên chưa đếm. Cần đọc mục Threats/Discussion trong full-text (hoặc ghi "không nêu"). (2) Falah 2025 là survey, không có thực nghiệm: kiểm EC trước khi giữ. (3) **Cập nhật PRISMA cá nhân** (Final 15 → 8) và báo PL để sửa `prisma-team.md` |
 | Minh (OpenAlex) | Bản sửa đã đúng mẫu: 20 bài, chấm P/I/C/O, có trích nguyên văn và mục/trang. Còn thiếu: (1) **Việc 2 chưa chạy tìm kiếm**: 2 bài bổ sung (AutoRestTest SBFT 2026, Schemathesis 4) lấy từ file zip, các query còn ghi "dự kiến (chưa chạy)". Cần chạy query, ghi ngày và số kết quả vào `search-log.md`. (2) Chép đủ câu trích cho các cụm ngắn (Phothisa "Only three transactional RESTful"; CRUDinfer, DeepREST "findings, are due to…"). (3) 3 bài còn "không nêu / chưa xác minh" (Arcuri 2020, RestTestGen framework 2022, Cloud-Based GenAI 2026): kiểm lại Discussion/Conclusion. (4) Xác nhận Phothisa đo trên lỗi chèn sẵn |
-| PL | Điền số giờ/người và phân công 4 việc ⚠️ ở mục 4; đối chiếu N = 78 với `evidence-table-merged.md` |
+| PL | Điền số giờ/người và phân công 4 việc ⚠️ ở mục 4; đối chiếu N = 73 với `evidence-table-merged.md` |
